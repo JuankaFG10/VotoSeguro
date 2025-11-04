@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Validar Números</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 50px;
+    }
+    .input-container {
+      display: flex;
+      gap: 10px;
+    }
+    input {
+      width: 80px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ingresa tres números</h1>
+  <div class="input-container">
+    <input type="number" placeholder="N° 1">
+    <input type="number" placeholder="N° 2">
+    <input type="number" placeholder="N° 3">
+  </div>
+  <button id="validarBtn">Validar</button>
+  <p id="resultado"></p>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const inputs = document.querySelectorAll("input[type='number']");
+      const boton = document.getElementById("validarBtn");
+      const resultado = document.getElementById("resultado");
+
+      boton.addEventListener("click", function () {
+        const valores = Array.from(inputs).map(input => input.value.trim());
+
+        if (valores.includes("")) {
+          resultado.textContent = "⚠️ Todos los campos deben estar llenos.";
+          return;
+        }
+
+        const numeros = valores.map(Number);
+        const conjunto = new Set(numeros);
+        if (conjunto.size < numeros.length) {
+          resultado.textContent = "🚫 Los números no deben repetirse.";
+          return;
+        }
+
+        const mayor = Math.max(...numeros);
+        resultado.textContent = `✅ El número mayor ingresado es: ${mayor}`;
+      });
+    });
+  </script>
+</body>
+</html>
